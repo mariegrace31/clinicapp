@@ -1,4 +1,4 @@
-import { fileURLtoPath, URL} from 'node:url'
+import { fileURLToPath, URL} from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -8,8 +8,8 @@ export default defineConfig({
   plugins: [vue(),tailwindcss()],
   resolve: {
     alias: {
-      '@components': fileURLtoPath(new URL('./src/components', import.meta.url)),
-      '@assets': fileURLtoPath(new URL('./src/assets', import.meta.url))
+      '@components': fileURLToPath(new URL('./src/components', import.meta.url)),
+      '@assets': fileURLToPath(new URL('./src/assets', import.meta.url))
     }
   }
 })
