@@ -38,6 +38,9 @@
             </section>
 
             <!-- Stats -->
+             <section>
+              <artcile></artcile>
+             </section>
           </div>
       </article>
     </div>
