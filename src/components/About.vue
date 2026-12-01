@@ -38,11 +38,47 @@
             </section>
 
             <!-- Stats -->
-             <section>
-              <artcile></artcile>
+             <section class="grid grid-cols-2 gap-4 mb-8">
+              <artcile v-for="(item, index) in stats" :key="index" class="bg-white p-4 rounded-lg shadow-sm flex items-center">
+                <figure class="mr-3"> 
+                  <Icon :icon="item.icon" class="text-pink-500" aria-hidden="true" />
+                </figure>
+               
+                <div>
+                  <strong class="text-xl font-bold text-gray-800">{{ item.value }}</strong>
+                  <p class="text-sm text-gray-600">{{ item.label }}</p>
+                </div>
+              </artcile>
              </section>
+             <nav>
+              <a href="#contact" class="inline-block bg-pink-600 text-white text-center py-3 px-6 rounded-full hover:bg-pink-700
+               transition shadow-md focus:outline-none focus:ring-2 focus:ring-pink-800 focus:ring-offset-2"
+              aria-label="Book an appointment">
+                Meets Our Specialits
+              </a>
+             </nav>
           </div>
       </article>
+
+      <!-- Mission Statement -->
+       <aside class="mt-20 bg-white rounded-2xl p-8 md:p-12 shadow-lg relative overflow-hidden">
+        <span class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-pink-500 opacity-40 " aria-hidden="true"></span>
+        <div class="relative z-10 ">
+          <h3 class="text-2xl font-bold text-gray-800 mb-6">Our Mission</h3>
+          <blockquote class="text-lg text-gray-700 mb-6">
+            At our clinic, we are committed to providing exceptional care and achieving outstanding results for our patients. Our mission is to enhance your natural beauty and well-being through personalized treatments and a compassionate approach.
+          </blockquote>
+          <figure class="flex items-center">
+            <div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center mr-4">
+              <Icon icon="fa-solid:user-md" class="text-pink-600" aria-hidden="true" />
+            </div>
+            <figcaption >
+              <cite class="font-semibold text-gray-800 not-italic">Dr. Elisa Perez</cite>
+              <p class="text-sm text-gray-600">Founder & Lead Specialist</p>
+            </figcaption>
+          </figure>
+        </div>
+       </aside>
     </div>
   </section>
 </template>
@@ -63,4 +99,12 @@ const approchItems = ref([
     text: 'Natural Results: We focus on enhancing your natural beauty, ensuring that the results of our treatments look subtle and natural.'
   }
 ])
+
+const stats = ref([
+  { icon: 'fa-solid:award', value: '10+', label: 'Years of Experience'},
+  { icon: 'fa-solid:heart', value: '1.5k+', label: 'Happy Clients'},
+  { icon: 'fa-solid:star', value: '4.9/5', label: 'Average Rating' },
+  { icon: 'fa-solid:certificate', value: '20+', label: 'Certified Specialists'}
+])
+
 </script>
