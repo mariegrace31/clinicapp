@@ -1,11 +1,11 @@
 <template>
   <section class="py-20 overflow-hidden bg-linear-to-r from-pink-100 to-purple-100" id="contact">
   <div class="container mx-auto px-4">
-    <header>
+    <header class="text-center mb-6">
       <span class="absolute -top-10 left-1/2 transform -translate-x-1/2 w-20 h-20 rounded-full bg-pink-100 opacity-30 z-0" aria-hidden="true"></span>
         <h2 id="specialists-heading" class="text-3xl md:text-4xl font-bold text-gray-800 mb-4 relative z-10">
         Contact <span class="text-pink-600">Our Clinic</span></h2>
-        <p class="text-lg text-gray-600 max-w-2xl mx-auto relative z-10">Reach out to us for any inquiries or to schedule an appointment.</p>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8 relative z-10">Reach out to us for any inquiries or to schedule an appointment.</p>
         <span class="absolute -bottom-6 right-1/4 w-16 h-16 rounded-full bg-purple-100 opacity-20 z-0" aria-hidden="true"></span>
     </header>
 

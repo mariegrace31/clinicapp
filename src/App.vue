@@ -6,6 +6,7 @@
    <About />
    <Specialists />
    <Contact />
+   <Footer />
   </div>
 </template>
 
@@ -17,6 +18,7 @@ import Services from '../src/components/Services.vue';
 import About from '../src/components/About.vue';
 import Specialists from '../src/components/Specialists.vue';
 import Contact from '../src/components/Contact.vue';
+import Footer from '../src/components/Footer.vue';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
