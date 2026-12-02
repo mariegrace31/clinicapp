@@ -1,5 +1,5 @@
 <template>
-  <section class="py-20 overflow-hidden bg-linear-to-r from-pink-100 to-purple-100" id="specialists">
+  <section class="px-4 py-20 overflow-hidden bg-linear-to-r from-pink-100 to-purple-100" id="specialists">
     <header class="text-center mb-16 relative" data-aos="fade-up" data-aos-delay="400">
       <span class="absolute -top-10 left-1/2 transform -translate-x-1/2 w-20 h-20 rounded-full bg-pink-100 opacity-30 z-0" aria-hidden="true"></span>
       <h2 id="specialists-heading" class="text-3xl md:text-4xl font-bold text-gray-800 mb-4 relative z-10">
@@ -12,8 +12,8 @@
      <ul data-aos="fade-up" data-aos-delay="500" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
       <li v-for="doctor in specialists" :key="doctor.id" class="group relative">
         <article class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 h-full">
-          <figure class="relative h-80 overflow-hidden">
-            <img :src="doctor.image" :alt="doctor.name" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+          <figure class="relative h-80 lg:h-96 overflow-hidden">
+            <img :src="doctor.image" :alt="doctor.name" class="w-full h-full object-cover object-[center_25%] transition-transform duration-500 group-hover:scale-105" loading="lazy" />
             <span class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" aria-hidden="true"></span>
             <aside class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full flex items-center shadow-sm" :aria-label="`Rating: ${doctor.rating} stars`"></aside>
             <Icon v-for="i in 5" :key="i" :icon="i <= doctor.rating ? 'mdi:star' : 'mdi:star-outline'" class="text-yellow-400 inline" />
@@ -28,9 +28,9 @@
                 
               </header>
               <p class="text-gray-600 mb-4">{{ doctor.bio }}</p>
-              <ul class="flex flex-wrap gap-2 mb-4">
-                <li v-for="(spec,i) in doctor.specialities" :key="i" >
-                  <span class="bg-pink-50 text-pink-600 text-xs font-medium px-3 py-1 rounded-full">{{ spec }}</span>
+              <ul class="flex flex-wrap lg:flex-nowrap gap-2 mb-4">
+                <li v-for="(spec,i) in doctor.specialities" :key="i" class="shrink-0">
+                  <span class="bg-pink-50 text-pink-600 text-xs font-medium px-3 py-1 rounded-full whitespace-nowrap">{{ spec }}</span>
                 </li>
               </ul>
 

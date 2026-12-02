@@ -51,10 +51,10 @@
               </artcile>
              </section>
              <nav>
-              <a href="#contact" class="inline-block bg-pink-600 text-white text-center py-3 px-6 rounded-full hover:bg-pink-700
+              <a href="#specialists" class="inline-block bg-pink-600 text-white text-center py-3 px-6 rounded-full hover:bg-pink-700
                transition shadow-md focus:outline-none focus:ring-2 focus:ring-pink-800 focus:ring-offset-2"
-              aria-label="Book an appointment">
-                Meets Our Specialits
+              aria-label="Meet our specialists">
+                Meet Our Specialists
               </a>
              </nav>
           </div>
