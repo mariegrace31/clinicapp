@@ -5,6 +5,7 @@
    <Services />
    <About />
    <Specialists />
+   <Contact />
   </div>
 </template>
 
@@ -15,6 +16,7 @@ import Hero from '../src/components/Hero.vue';
 import Services from '../src/components/Services.vue';
 import About from '../src/components/About.vue';
 import Specialists from '../src/components/Specialists.vue';
+import Contact from '../src/components/Contact.vue';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 

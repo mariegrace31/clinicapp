@@ -28,9 +28,9 @@
                 
               </header>
               <p class="text-gray-600 mb-4">{{ doctor.bio }}</p>
-              <ul class="flex flex-wrap lg:flex-nowrap gap-2 mb-4">
+              <ul class="m-0 mb-4 flex flex-wrap lg:flex-nowrap gap-4 p-0 list-none">
                 <li v-for="(spec,i) in doctor.specialities" :key="i" class="shrink-0">
-                  <span class="bg-pink-50 text-pink-600 text-xs font-medium px-3 py-1 rounded-full whitespace-nowrap">{{ spec }}</span>
+                  <span class="bg-pink-50 text-pink-600 text-xs font-medium px-0 py-1 rounded-full whitespace-nowrap">{{ spec }}</span>
                 </li>
               </ul>
 
