@@ -36,7 +36,7 @@
         <section class="lg:w-3/5">
           <div class="bg-white rounded-2xl shadow-xl p-8 h-full">
             <h2 class="text-2xl font-bold text-gray-800 mb-6">Send Us a Message</h2>
-            <form class="space-y-6">
+            <form class="space-y-6" @submit.prevent="submitMessage">
               <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label for="name" class="block text-gray-700 font-medium mb-2">Full Name</label>
@@ -72,10 +72,33 @@
 
      </main>
   </div>
+  <Transition name="modal">
+    <div v-if="messageSent" class="fixed inset-0 z-[100] flex items-center justify-center bg-gray-950/50 p-4" @click.self="messageSent = false" @keydown.esc="messageSent = false">
+      <section role="dialog" aria-modal="true" aria-labelledby="message-confirmation-title" class="w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-2xl sm:p-8">
+        <Icon icon="mdi:check-circle" class="mx-auto mb-4 h-16 w-16 text-green-500" aria-hidden="true" />
+        <h2 id="message-confirmation-title" class="mb-3 text-2xl font-bold text-gray-800">Message sent!</h2>
+        <p class="mb-6 text-gray-600">Thank you for contacting us. This is a frontend demo, so your message was not sent to the clinic.</p>
+        <button type="button" @click="messageSent = false" class="rounded-full bg-pink-600 px-8 py-3 font-semibold text-white transition hover:bg-pink-700">Close</button>
+      </section>
+    </div>
+  </Transition>
   </section>
 </template>
 <script setup>
-import { ref } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
+import { Icon } from '@iconify/vue';
+const messageSent = ref(false);
+const submitMessage = () => { messageSent.value = true; };
+let previousBodyOverflow = '';
+watch(messageSent, (isOpen) => {
+  if (isOpen) {
+    previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  } else {
+    document.body.style.overflow = previousBodyOverflow;
+  }
+});
+onBeforeUnmount(() => { document.body.style.overflow = previousBodyOverflow; });
 const contactItems = ref([
   {icon:'fa-solid:map-marker-alt', title:'Our Location', content:`<p>123 Main Street <br /> Casablanca</p>`},
   {icon:'fa-solid:phone', title:'Phone Numbers', content:`
